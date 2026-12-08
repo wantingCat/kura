@@ -137,6 +137,7 @@ body {
 html.libmpv-active,
 html.libmpv-active body {
   background: transparent !important;
+  background-image: none !important;
 }
 
 h1,

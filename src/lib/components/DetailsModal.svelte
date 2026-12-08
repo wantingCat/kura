@@ -116,6 +116,14 @@
   });
 
   const open = $derived(detailsModal.anilistId !== null);
+  const playerActive = $derived(Boolean(app.builtinPlayer?.active));
+
+  $effect(() => {
+    if (playerActive) {
+      webTarget = null;
+      torrentTarget = null;
+    }
+  });
   /** Library card for instant header (banner/title) while the detail loads. */
   const card = $derived(viewId !== null ? (app.cards.find((c) => c.anilistId === viewId) ?? null) : null);
   const head = $derived(d ?? card);
@@ -318,7 +326,7 @@
 <svelte:window onkeydown={onKeydown} />
 
 {#if open}
-  <div class="dm-root" style:--dm-accent={accent}>
+  <div class="dm-root" class:player-hidden={playerActive} style:--dm-accent={accent}>
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="dm-scrim" onclick={() => detailsModal.close()} transition:fade|local={{ duration: dur(200) }}>
@@ -785,6 +793,11 @@
     display: grid;
     place-items: center;
     padding: 24px;
+  }
+  .dm-root.player-hidden {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
   }
   .dm-scrim {
     position: absolute;

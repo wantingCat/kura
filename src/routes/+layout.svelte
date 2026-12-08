@@ -41,22 +41,19 @@
     detailsModal.syncFromUrl(page.url);
   });
 
+  const libmpvActive = $derived(
+    Boolean(app.builtinPlayer?.active && app.builtinPlayer.backend === "libmpv"),
+  );
+
   $effect(() => {
-    const activeLibmpv = Boolean(
-      app.builtinPlayer?.active && app.builtinPlayer.backend === "libmpv",
-    );
-    document.documentElement.classList.toggle("libmpv-active", activeLibmpv);
+    document.documentElement.classList.toggle("libmpv-active", libmpvActive);
     return () => {
       document.documentElement.classList.remove("libmpv-active");
     };
   });
 </script>
 
-<div
-  class="shell"
-  class:player-hidden={app.builtinPlayer?.active &&
-    app.builtinPlayer.backend === "libmpv"}
->
+<div class="shell" class:player-hidden={libmpvActive}>
   {#if app.loaded && (app.libraries.length > 0 || app.appMode === "streaming")}
     <TopBar />
   {/if}
@@ -64,16 +61,16 @@
     <UpdateBanner />
     {@render children()}
   </main>
+  <DetailsModal />
+  <MpvInstallModal />
+  <ChangelogModal />
 </div>
 
 {#if app.builtinPlayer?.active}
   <BuiltinPlayerModal playerState={app.builtinPlayer} />
 {/if}
 
-<DetailsModal />
 <Toasts />
-<MpvInstallModal />
-<ChangelogModal />
 
 <style>
   /* Tokyo Night: floating glass navbar overlays the page (position: fixed inside

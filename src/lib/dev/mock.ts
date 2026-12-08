@@ -721,7 +721,7 @@ export function installMock() {
         case "get_remembered_batch":
           return null;
         case "plugin:app|version":
-          return "1.0.0";
+          return "0.9.5";
         default:
           console.info("[preview] ignored command", cmd, a);
           return null;

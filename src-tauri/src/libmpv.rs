@@ -156,10 +156,11 @@ fn candidate_libmpv_paths() -> Vec<PathBuf> {
             }
         }
         let win_dirs = [
-            r"C:\Program Files\Jellyfin\Jellyfin Media Player",
             r"C:\Program Files\MPV Player",
             r"C:\Program Files\mpv",
             r"C:\Program Files\mpv.net",
+            r"C:\Program Files\Memento",
+            r"C:\Program Files\Jellyfin\Jellyfin Media Player",
         ];
         for d in win_dirs {
             let dir = PathBuf::from(d);
@@ -312,7 +313,7 @@ impl MpvApi {
     }
 
     fn load() -> std::result::Result<MpvApi, String> {
-        let mut last_err = String::from("No verified libmpv candidates found");
+        let mut first_err: Option<String> = None;
         for cand in candidate_libmpv_paths() {
             if !cand.is_absolute() || !cand.is_file() {
                 continue;
@@ -364,16 +365,27 @@ impl MpvApi {
                         })();
                         match res {
                             Ok(api) => return Ok(api),
-                            Err(e) => last_err = format!("{}: {e}", cand.display()),
+                            Err(e) => {
+                                let msg = format!("{}: {e}", cand.display());
+                                klog!("[libmpv] Skipping candidate {msg}");
+                                if first_err.is_none() {
+                                    first_err = Some(msg);
+                                }
+                            }
                         }
                     }
                     Err(e) => {
-                        last_err = format!("{}: {e}", cand.display());
+                        let msg = format!("{}: {e}", cand.display());
+                        klog!("[libmpv] Skipping candidate {msg}");
+                        if first_err.is_none() {
+                            first_err = Some(msg);
+                        }
                     }
                 }
             }
         }
-        Err(format!("Failed to load libmpv: {last_err}"))
+        let detail = first_err.unwrap_or_else(|| "No verified libmpv candidates found".to_string());
+        Err(format!("Failed to load libmpv: {detail}"))
     }
 }
 

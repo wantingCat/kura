@@ -241,6 +241,13 @@
     logoFailed = false;
   });
 
+  $effect(() => {
+    if (app.builtinPlayer?.active) {
+      webTarget = null;
+      torrentTarget = null;
+    }
+  });
+
   const regular = $derived(d?.episodeList.filter((e) => !e.isSpecial) ?? []);
   const specials = $derived(d?.episodeList.filter((e) => e.isSpecial) ?? []);
   const owned = $derived(regular.filter((e) => e.files.length > 0).length);
