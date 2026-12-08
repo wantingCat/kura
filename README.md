@@ -1,5 +1,12 @@
 # Kura 蔵
 
+> [!WARNING]
+> **This project is abandoned / discontinued in favor of [Kyomi Desktop (`興味`)](https://github.com/wantingCat/kyomi-desktop).**
+>
+> Kura is no longer actively developed or maintained (`v0.9.5` is the final release). All active development has moved to **[Kyomi Desktop (`興味`)](https://github.com/wantingCat/kyomi-desktop)** — a leaner, faster, local-first Japanese anime immersion suite with a bundled Tokyo Night fork of Memento (`kyomi-player`), hands-free Jimaku `.ja.srt`/`.ja.ass` sidecar subtitle retiming, native RSS/Torznab + qBittorrent smart downloading with SeaDex badges, and 1-click Wi-Fi sync with Kyomi Mobile.
+>
+> **Go to Kyomi Desktop → [github.com/wantingCat/kyomi-desktop](https://github.com/wantingCat/kyomi-desktop)**
+
 <p align="center">
   <img src="assets/brand/logo.png" alt="Kura logo" width="128" />
   <br>
